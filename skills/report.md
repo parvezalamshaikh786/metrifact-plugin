@@ -81,7 +81,7 @@ and state the actual range covered in the output. An exec summary for a
 named quarter is still one page; it just covers a quarter instead of a
 month.
 
-## Step 1 - Resolve the client, detect the goal-appropriate framing
+## Step 1 - Resolve the client, work out what this account is actually trying to do
 
 Most users have no way to persist anything between messages, so this never
 depends on a saved profile. Resolve directly, and infer before asking.
@@ -118,8 +118,8 @@ underlying tracking is known to be broken actively misleads the reader.
 
 ## Step 2 - Pull the numbers, once, at the right grain
 
-Per connected platform: spend, the goal-appropriate metric, and
-period-over-period change via the comparison tools
+Per connected platform: spend, the metric that actually matches this
+account's goal, and period-over-period change via the comparison tools
 (`compare_google_ads_periods`, `compare_meta_campaign_periods`), not two
 separate pulls diffed by hand.
 
@@ -197,8 +197,8 @@ narrative:**
 
 **Narrative structure:**
 
-1. One-sentence bottom line: spend, the goal-appropriate result, direction
-   versus the prior period, in the account's currency.
+1. One-sentence bottom line: spend, the result that matches this account's
+   goal, direction versus the prior period, in the account's currency.
 2. What worked: the best-performing campaign or channel this period, with
    the number that proves it.
 3. What changed and why: every material shift, each classified per Step 3.

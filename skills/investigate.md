@@ -224,7 +224,7 @@ the problem. The honest output is: fix the conversion action set to one clear
 primary per real goal before this account's "0 conversions" means anything,
 and the campaign itself cannot be judged until that is done.
 
-## Illustrative example 2: apparent CPA spike, actually a delivery-day artifact
+## Illustrative example 2: apparent CPA spike, actually fewer active days that week
 
 Covered in full in `daily-check`, a lead-gen account showed a large spend
 increase with conversions flat and a bid change in the log at the right time, which pointed

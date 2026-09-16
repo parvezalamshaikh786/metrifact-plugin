@@ -76,9 +76,9 @@ deferral.
 
 Reuse `growth-plan` Path C's marginal-efficiency method: the account's own
 recent marginal result-per-dollar, not its lifetime average, compared
-against the goal-appropriate target (from Step 1's resolution: a CPA/CPL
-ceiling, a ROAS floor, or, for a client relationship, whatever profitability
-threshold was actually stated).
+against whatever target actually matches this account's goal (from Step
+1's resolution: a CPA/CPL ceiling, a ROAS floor, or, for a client
+relationship, whatever profitability threshold was actually stated).
 
 - **Scale**: marginal efficiency at or better than target, with room to grow
   before hitting the limits of the current audience/keyword set. State a
