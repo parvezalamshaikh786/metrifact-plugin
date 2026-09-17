@@ -200,6 +200,15 @@ Nothing is applied without the user seeing the preview and confirming. Only
 `execute_confirmed_change` and `execute_confirmed_meta_change` can change
 anything, and both need a token from a preview.
 
+**Meta budget changes specifically**: `daily_budget`/`lifetime_budget` are
+plain decimals in the account's own currency, never minor units. If
+`preview_update_meta_campaign`/`preview_update_meta_adset` refuses a
+recommended increase because it exceeds 3x the current value, that is the
+tool's own safety gate working as designed, not an error to route around.
+Re-confirm the actual intended number and its magnitude with the user before
+setting `acknowledge_large_increase` to retry - never set it just to clear
+the refusal.
+
 **Caveat line:** the window used, the platforms actually covered, any finding
 resting on thin volume, the tracking warning if `suspect`, and any real
 spend on a channel type this module set does not analyze (Display,

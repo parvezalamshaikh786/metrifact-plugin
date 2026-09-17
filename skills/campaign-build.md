@@ -60,6 +60,17 @@ Then check, specifically:
 - **Budget sanity**: does the starting budget match what was actually
   agreed (from `growth-plan` or the user), not a default pulled from
   nowhere.
+- **Currency-unit sanity, Meta specifically.** `preview_create_meta_campaign`,
+  `preview_create_meta_adset`, and `preview_create_meta_launch` all take
+  `daily_budget`/`lifetime_budget` as a plain decimal in the account's own
+  currency, never minor units (25.00 for a 25 AUD/day budget, not 2500).
+  **Unlike an edit to an existing campaign or ad set, where the tool itself
+  refuses a jump past 3x the current value without an explicit
+  `acknowledge_large_increase`, a brand-new campaign has no prior budget to
+  compare against, so nothing in the tool catches a magnitude slip on a
+  create.** State the number back in the draft as a plain currency amount
+  ("25.00 AUD/day," never bare "25") so the human reviewing the preview is
+  the actual backstop here, since the tool cannot be.
 - **Geo/targeting sanity**: does the targeting match the business's real
   service area or market, not a platform default radius left unedited.
 - **Conversion tracking readiness**: is there a conversion action this
