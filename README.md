@@ -1,7 +1,7 @@
 # Metrifact Skills Plugin
 
 14 job-shaped skills for performance marketing analysis on Google Ads, Meta
-Ads, GA4, Search Console, and Shopify, plus `metrifact`, a router skill
+Ads, GA4, and Search Console, plus `metrifact`, a router skill
 that picks the right one from plain language (15 skill files total). Full
 documentation, what each skill checks, and how it decides:
 [metrifact.com/skills](https://metrifact.com/skills).

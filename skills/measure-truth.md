@@ -1,6 +1,6 @@
 ---
 name: measure-truth
-description: Check whether platform-reported numbers are real - reconcile ad-platform-claimed results against a neutral source (GA4 or Shopify), compute blended efficiency across every connected platform, and (where Shopify's deeper access is available) true ROAS and real customer acquisition cost. Use when the user asks "is my ROAS real", "what's my true CAC", "do my numbers add up", or wants a cross-channel efficiency number instead of one platform's own report.
+description: Check whether platform-reported numbers are real - reconcile ad-platform-claimed results against a neutral source (GA4), and compute blended efficiency across every connected platform. Use when the user asks "is my ROAS real", "what's my true CAC", "do my numbers add up", or wants a cross-channel efficiency number instead of one platform's own report.
 ---
 
 **Requires the Metrifact MCP.** Every number traces to a named tool, and this
@@ -8,25 +8,23 @@ skill exists specifically because a single platform's own reporting is not
 always trustworthy on its own; it checks that, rather than assuming it.
 
 **This is the cluster no Ads-only competitor can build**, since it depends
-on Metrifact holding GA4 and Shopify alongside the ad platforms in one
-tenant. See `CAPABILITY-MAP.md`'s BLOCKED PENDING SETUP section before
-promising the deepest parts: real CAC by cohort and the cart/checkout
-funnel depend entirely on `shopify_run_analytics_query`, which needs a
-one-time Shopify Partner Dashboard setting that may not be enabled. If it
-is not, say so plainly and run what is still possible rather than refusing
-the whole skill.
+on Metrifact holding GA4 alongside the ad platforms in one tenant. Real
+customer acquisition cost by new-vs-returning cohort and the cart/checkout
+funnel need order-level store data, which Metrifact does not connect to. Say so
+plainly if asked and run what is still possible rather than refusing the
+whole skill.
 
 ## Step 1 - Resolve, infer before asking
 
 Same discipline as every other door. Confirm which platforms are
-connected, and what the goal is (sales unlocks Shopify-based reconciliation,
-leads/calls/bookings use a neutral GA4 conversion event instead).
+connected, and what the goal is (sales reconciles against GA4 purchase
+revenue, leads/calls/bookings use a neutral GA4 conversion event instead).
 
 ## Check 1 - Reconciliation against a neutral source (works for any goal)
 
 **Before this check can mean anything, confirm the neutral-source call
 actually returned data, not an error shaped like an empty result.** A
-`run_ga4_report` (or Shopify order) call that fails - most commonly a
+`run_ga4_report` call that fails - most commonly a
 `needs_reconnect`/expired-credential error, returned as a clean sentence
 rather than a raw exception per this connector's own error handling - is
 not the same thing as that source genuinely recording near-zero
@@ -55,8 +53,7 @@ The core check, once the neutral source is confirmed actually reachable:
 does what an ad platform claims match what a source with no stake in the
 platform's own attribution actually recorded? Use GA4 (`run_ga4_report`,
 session source/medium/campaign against the connected platform's exact
-campaign, so the comparison is apples to apples) or Shopify order data
-for a sales goal.
+campaign, so the comparison is apples to apples).
 
 **Check both directions, do not assume which one you will find:**
 
@@ -104,17 +101,16 @@ instead, this check only diagnoses whether the numbers are real.
 Sales goal, a strict fallback chain, do not skip a step or blur it with the
 next one:
 
-1. **Shopify is the real source.** MER = net Shopify revenue (gross sales
-   minus discounts and refunds) / total ad spend across every connected
-   platform (Google Ads spend + Meta spend combined, not either alone).
-2. **If Shopify is not connected or its revenue figure is not usable**,
-   fall back to GA4's `totalRevenue` for the same period against the same
-   combined spend, and say plainly that this is the GA4-based figure, not
-   the Shopify-confirmed one, since GA4 revenue depends on e-commerce
-   tracking being configured correctly and is one step further from the
-   actual transaction than Shopify's own order data.
-3. **If neither Shopify nor GA4 has a usable revenue figure, MER does not
-   exist for this account.** Say that directly rather than presenting a
+1. **GA4 is the neutral source.** MER = GA4 `totalRevenue` for the period /
+   total ad spend across every connected platform (Google Ads spend + Meta
+   spend combined, not either alone). Say plainly that this is the GA4-based
+   figure: GA4 revenue depends on e-commerce tracking being configured
+   correctly and is one step further from the actual transaction than the
+   store's own order records. If the user can supply their store's net revenue
+   (gross sales minus discounts and refunds), use that as the numerator and
+   label it as user-supplied.
+2. **If GA4 has no usable revenue figure and the user supplies none, MER does
+   not exist for this account.** Say that directly rather than presenting a
    number built on a revenue source that is not really there. Point to
    `blended-cost-per-lead`'s logic below instead, since a business with no
    revenue tracking anywhere is a lead-gen framing question, not a sales
@@ -128,24 +124,14 @@ one type of action counts.
 "blended" number that is actually just that platform's own figure.**
 Blending requires something to blend.
 
-## Check 4 - True ROAS and real CAC (Shopify only, sales goal only)
+## Check 4 - True ROAS and real CAC (needs order-level data Metrifact does not hold)
 
-Depends on `shopify_run_analytics_query`. If access-denied, name the exact
-setup gap (per `CAPABILITY-MAP.md`) and stop this specific check, the
-rest of the skill still runs. Where available: net Shopify revenue
-(gross sales minus discounts and refunds) against platform-claimed
-revenue, and cost-per-*new*-customer using `returning_customer_rate`
-against total ad spend, never per-customer identification, this connector
-has no customer-directory tool at all, by design.
-
-**This check has never run against a store with real order history,
-confirmed 2026-09-13, same gap as `optimize/modules/ecommerce.md`
-Checks 3-4.** The only Shopify store connected to this project has zero
-orders and a demo catalog, so true ROAS and real CAC are proven only in
-the "nothing to analyze" case. Needs a real merchant store with real
-sales, ideally with the ShopifyQL Partner Dashboard setting already
-enabled, before this specific check counts as verified rather than
-logic-reviewed.
+Metrifact has no store or order connection, so true ROAS against confirmed
+orders and cost-per-*new*-customer cannot be computed from connected data.
+State that plainly, never approximate it, and offer the closest honest
+substitute: GA4-based ROAS (`totalRevenue` against spend), labeled as
+GA4-based. If the user pastes net revenue and new-customer counts from their
+own store admin, compute CAC from those and label them user-supplied.
 
 ## Check 5 - Conversion path (GA4 required, any goal)
 

@@ -42,12 +42,12 @@ the real shape without pulling unbounded daily rows.
 
 Infer from what Step 1 found, do not ask which mode to run:
 
-- **No ad account connected at all, but GSC/GA4/Shopify are** - this is a
+- **No ad account connected at all, but GSC/GA4 are** - this is a
   true prospect audit with no ad-platform access. Skip straight to
   describing organic demand and site behavior from what is connected (real
   search queries and positions from GSC, Step 6a's SEO health checks if
-  GSC specifically is connected, traffic and engagement from GA4,
-  product/sales context from Shopify) and say plainly that a structure,
+  GSC specifically is connected, and traffic, engagement and
+  conversions from GA4) and say plainly that a structure,
   tracking, or waste audit needs the ad account itself, which is not yet
   shared.
 - **Ad account connected but unfamiliar** (a takeover, or a first audit of

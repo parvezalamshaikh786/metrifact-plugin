@@ -76,14 +76,15 @@ The account's goal decides which conversion signal matters and what "the
 funnel broke" looks like. Do not run a generic conversion-rate check; run the
 one that matches what this account is actually trying to do.
 
-### Sales (Shopify connected, or `PURCHASE`/`STORE_SALE` primary)
+### Sales (`PURCHASE`/`STORE_SALE` primary)
 
 - Is a purchase action still firing? `get_conversion_actions`. If the primary
   purchase action shows zero fires while clicks continued, that is the
   investigation, not a campaign problem.
-- If Shopify is connected: do real orders exist for this period at all
-  (`shopify_list_orders`)? A platform reporting zero purchases while the store
-  took real orders is a tracking break, not lost sales.
+- Ask the user whether the store actually took orders in this period (their own
+  store admin), and compare against GA4's purchase events (`run_ga4_report`). A
+  platform reporting zero purchases while the store took real orders is a
+  tracking break, not lost sales.
 - Product-level: did a specific product's page break, go out of stock, or
   change price sharply enough to kill conversion rate?
 - Check for **duplicate or conflicting purchase actions**, see Step 3. This is

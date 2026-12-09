@@ -6,7 +6,7 @@ description: Where budget should go and what to test first - built from real org
 **Requires the Metrifact MCP.** Every recommendation traces to a named tool.
 This is the one skill in the plugin that works meaningfully with **zero ad
 spend history**, which is only possible because Metrifact holds Search
-Console, GA4 and Shopify alongside the ad platforms; an Ads-only connector
+Console and GA4 alongside the ad platforms; an Ads-only connector
 has nothing to reason from in that state at all.
 
 Distinct from `account-audit` (backward-looking: what is this account and
@@ -35,7 +35,7 @@ demand mining) and Path B (thin, directional-only) remain unrun** - that
 account's own maturity ruled both out, and no attempt was made to find a
 second account for them, per instruction. A real test
 of Path A needs a business with no Google Ads account (or a brand-new,
-zero-spend one) where GA4, GSC, or Shopify is connected; a real test of
+zero-spend one) where GA4 or GSC is connected; a real test of
 Path B needs an account with real but thin spend (not enough conversions
 for `statistical_mode` to read as mature). Neither currently has a
 confirmed candidate among connected accounts - this has not been checked
@@ -43,7 +43,7 @@ exhaustively the way the GSC-account question above was, only noted as
 outstanding.
 
 ## Path A - No ad account connected at all (or a brand-new one with no
-spend), but GSC, GA4 or Shopify are
+spend), but GSC or GA4 are
 
 This is the differentiated case. Build the plan from real demand signals
 instead of guessing:
@@ -64,15 +64,13 @@ instead of guessing:
   what actually gets someone to act. A first campaign should target the
   demand the first shows, and send traffic toward the experience the
   second proves works, not just replicate the homepage.
-- **Shopify**, if connected and the goal is sales: `shopify_list_products`
-  for what exists, and `shopify_run_analytics_query`'s `sales` dataset (or
-  the order-level fallback if that is blocked, see `CAPABILITY-MAP.md`) for
-  what actually sells, so the plan targets real sellers, not a guess at
-  which product to push.
-- **Whichever of the three is NOT connected, say so and what it would add**,
+- **Sales goal:** Metrifact has no store connection, so ask the user which
+  products or categories sell best and at what margin, and use GA4's
+  e-commerce item reports where e-commerce tracking exists, so the plan
+  targets real sellers, not a guess at which product to push.
+- **Whichever of the two is NOT connected, say so and what it would add**,
   rather than silently working with less. A plan missing GSC is missing
-  proven search demand; a plan missing Shopify for a sales-goal business is
-  missing proof of what sells.
+  proven search demand; a plan missing GA4 is missing proof of what converts.
 
 Recommend: which service/product lines to build campaigns around (matching
 where real traffic and conversion already exist), a starting structure

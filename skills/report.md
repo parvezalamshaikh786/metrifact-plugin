@@ -15,8 +15,8 @@ same data.
 
 ## Works with any platform combination, not just the full stack
 
-A client may have Google Ads alone, Meta alone, either paired with GA4,
-Shopify layered on top for a sales-goal client, or all five. This skill
+A client may have Google Ads alone, Meta alone, either paired with GA4
+and Search Console, or all four. This skill
 never assumes a particular combination. Only pull what the profile says is
 connected, and never treat a missing platform as an error, only as a scope
 boundary to state in the caveat.
@@ -43,13 +43,11 @@ this business is not tracking through Metrifact; connecting that Google Ads
 account would let this report show its actual cost and efficiency, not just
 that it exists."
 
-**Shopify alongside an ad platform** unlocks the sales-goal framing (ROAS,
-revenue, per the Step 0 table) and, if `shopify_run_analytics_query` is
-available on that store (see `CAPABILITY-MAP.md`'s BLOCKED PENDING SETUP
-section), true-ROAS-grounded numbers rather than platform-reported ones
-alone. If that tool is access-denied, say so plainly and report
-platform-reported figures labeled as such, never silently substitute one for
-the other.
+**GA4 alongside an ad platform** unlocks the sales-goal framing (ROAS,
+revenue, per the Step 0 table) with a neutral source next to the
+platform-reported figures. If GA4 e-commerce tracking is missing or the call
+fails, say so plainly and report platform-reported figures labeled as such,
+never silently substitute one for the other.
 
 **All five** simply means every one of the above applies at once. There is
 no different code path for "the full stack," only more sections in the same
@@ -219,7 +217,7 @@ ranked-findings-table used by `optimize`. A narrative is prose with a table
 underneath, not a table with prose wrapped around it.
 
 **Caveat:** name every connected platform that is NOT included and what
-that means for the report's scope. A sales narrative with no Shopify
+that means for the report's scope. A sales narrative with no GA4
 connected is reporting platform-claimed revenue only, not confirmed
 revenue, and the reader should know which one they are looking at.
 

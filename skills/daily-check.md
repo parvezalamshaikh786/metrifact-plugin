@@ -31,8 +31,8 @@ trusting it blindly, before falling back to the full by-name resolution
 below. Write or refresh the file afterward when a filesystem is available,
 regardless of whether the cache was used this run.
 
-1. **Accounts.** `list_accounts` / `list_meta_ad_accounts` (and GA4/GSC/
-   Shopify if relevant) - find what is connected. If not named and only one
+1. **Accounts.** `list_accounts` / `list_meta_ad_accounts` (and GA4/GSC
+   if relevant) - find what is connected. If not named and only one
    business is connected, use it, no need to ask. Ask only when genuinely
    more than one could be meant and nothing in the conversation already
    settled it; never guess a cross-business join. Confirm currency with
@@ -217,10 +217,12 @@ projected to month-end at the current active-day rate. Flag only material drift,
 and if there is no budget in the profile, say it is missing rather than inventing
 a target.
 
-**Out-of-stock products still spending.** E-commerce only, Shopify connected.
-`shopify_list_products` for zero-inventory SKUs against currently-advertised
-products. This is the highest-confidence finding in the whole plugin, because an
-out-of-stock product genuinely cannot convert.
+**Out-of-stock products still spending.** E-commerce only. Metrifact has no
+store or inventory connection, so ask the user for any products they know are
+out of stock and cross-check them against currently-advertised products
+(`shopping_performance_view` or catalog ads). An out-of-stock product genuinely
+cannot convert, so spend on it is a hard stop. Never claim an inventory check
+ran when it did not.
 
 ## Step 5 - Output
 

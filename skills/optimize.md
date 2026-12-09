@@ -75,7 +75,7 @@ Check what actually exists before loading anything:
 | Google Ads Search campaigns | `modules/google-search.md` |
 | Google Ads PMax / Shopping | `modules/google-pmax.md` |
 | Meta Ads | `modules/meta.md` |
-| Shopify connected + e-commerce goal | `modules/ecommerce.md` |
+| E-commerce goal (Shopping / PMax Feed / catalog ads) | `modules/ecommerce.md` |
 
 Determine campaign types from `get_campaign_performance`
 (`advertising_channel_type`) rather than assuming. **Read only the modules that
