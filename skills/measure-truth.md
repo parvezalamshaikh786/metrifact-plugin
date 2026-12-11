@@ -49,8 +49,8 @@ was never really wired to the site's ads, or has decayed to nothing over
 time - a different failure mode this check must not conflate with either
 a genuine near-zero finding or a connection failure.
 
-**Also read the notes under every GA4 table** (added 2026-12-11, not yet
-live-tested). GA4 now says when it sampled the data, hid small rows behind
+**Also read the notes under every GA4 table** (added 2026-12-11,
+confirmed live). GA4 now says when it sampled the data, hid small rows behind
 privacy thresholds, grouped rows into "(other)", or truncated recent dates.
 Any of these makes GA4 a weaker neutral source for that number: say which
 one applied, and shorten the date range or drop the demographic dimension
