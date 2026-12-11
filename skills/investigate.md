@@ -157,7 +157,12 @@ theory:
    keyword (a broad-match keyword catching irrelevant traffic it did not
    before)? Compare the term list against the same window last period if the
    symptom is a CTR or conversion-rate drop specifically, not a pure volume
-   change.
+   change. If the campaign is Performance Max or Shopping, use
+   `get_campaign_search_terms` instead (the Search-only report has no PMax
+   rows), plus `get_search_term_insights` for the themes Google hides at term
+   level. If a Search campaign has AI Max on, `get_ai_max_report` with
+   `report='match_sources'` shows whether the drift came from AI Max's
+   expansion rather than the account's own keywords.
 
 Only after these six are ruled out does "the campaign genuinely got worse at
 converting" become the working theory, and even then it needs a specific

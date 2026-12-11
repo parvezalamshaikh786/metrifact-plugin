@@ -36,7 +36,11 @@ early numbers for solid ground.
 Keywords and audiences, not guessed: `generate_keyword_ideas`,
 `google_ads_keyword_metrics`, `suggest_geo_target_constants`,
 `find_language_constant` (Google); `search_meta_targeting_options`
-(Meta). Match the structure to the business/goal type per README Rule 5,
+(Meta). For a Google Search build, `google_ads_keyword_forecast` turns the
+chosen keywords, location and proposed daily budget into Google's own
+expected clicks, cost and CPC (or conversions, on Maximize Conversions)
+before anything is created, so the starting budget rests on a forecast, not
+a guess. Label it a forecast, not a promise. Match the structure to the business/goal type per README Rule 5,
 an e-commerce catalog needs category-based grouping, a lead-gen business
 needs service/geo-based grouping, never the same template for both.
 

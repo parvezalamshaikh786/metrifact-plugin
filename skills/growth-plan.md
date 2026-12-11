@@ -77,13 +77,16 @@ where real traffic and conversion already exist), a starting structure
 (reuse `account-audit`/`optimize`'s structure logic in reverse, propose
 rather than review), and a conservative starting budget explicitly labeled
 as an estimate, since there is no spend history to ground a confident
-number in. Set an explicit short reassessment checkpoint (1-2 weeks) rather
+number in (where a Google Ads account exists, `google_ads_keyword_forecast`
+gives Google's own forecast for that budget; still an estimate). Set an explicit short reassessment checkpoint (1-2 weeks) rather
 than presenting the number with false confidence.
 
 ## Path B - Ad account exists, spend is real but thin (`directional-only`)
 
 Keyword Planner data (`generate_keyword_ideas`, `google_ads_keyword_metrics`,
-`suggest_geo_target_constants`) supplements whatever thin history exists.
+`suggest_geo_target_constants`, and `google_ads_keyword_forecast` for
+expected clicks and cost at a proposed budget) supplements whatever thin
+history exists.
 Treat any historical cost-per-result as a weak signal, not a trend, given
 the volume. State the confidence level explicitly rather than implying more
 certainty than a handful of conversions supports.
