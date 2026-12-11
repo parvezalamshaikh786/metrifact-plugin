@@ -57,7 +57,9 @@ instead of guessing:
   property reads identically to "genuinely no organic traffic" until
   checked. Which pages get real organic traffic and, more
   importantly, which ones actually convert. `run_ga4_report` with
-  `pagePath`, sessions, conversions, and engagement rate. **A page with
+  `pagePath`, sessions, keyEvents, and engagement rate (filter to organic
+  with `filters=[{'field': 'sessionDefaultChannelGroup', 'operator':
+  'equals', 'value': 'Organic Search'}]`). **A page with
   high traffic but low conversion, and a page with lower traffic but a
   much higher conversion rate, point at two different things**: the first
   is validated demand for the topic, the second is validated evidence of
@@ -200,6 +202,18 @@ account's own current keyword list (`keyword_view` via `run_gaql` or
 
 State findings as specific, named query opportunities with their real
 impression volume, never a generic "you should target more keywords."
+
+Two newer Search Console splits (added 2026-12-11, not yet live-tested;
+say so if used):
+- **Branded vs non-branded** (`branded='NON_BRANDED'`): the non-branded
+  queries are the real organic growth story; branded clicks mostly measure
+  demand created elsewhere. Next to a Google Ads brand campaign, compare
+  branded organic clicks before and after brand spend changes before
+  claiming the brand campaign adds clicks rather than replacing free ones.
+  Only for top-level properties with enough traffic, from 2026-02-21.
+- **AI Overviews / AI Mode** (`scope='generativeAi'`, by page, from
+  2026-05-18): which pages earn traffic from Google's AI answers. No query
+  or position data exists for this, so report pages and clicks only.
 
 **This sub-check's tool mechanics are each individually confirmed
 live** (`run_search_console_query` returns real per-query rows with

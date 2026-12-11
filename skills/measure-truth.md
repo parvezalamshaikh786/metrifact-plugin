@@ -49,6 +49,17 @@ was never really wired to the site's ads, or has decayed to nothing over
 time - a different failure mode this check must not conflate with either
 a genuine near-zero finding or a connection failure.
 
+**Also read the notes under every GA4 table** (added 2026-12-11, not yet
+live-tested). GA4 now says when it sampled the data, hid small rows behind
+privacy thresholds, grouped rows into "(other)", or truncated recent dates.
+Any of these makes GA4 a weaker neutral source for that number: say which
+one applied, and shorten the date range or drop the demographic dimension
+before reconciling. And run `get_ga4_tracking_setup` once: it lists GA4's
+key events (and whether each counts once per session or every time) and
+whether GA4 is linked to the Google Ads account at all. A GA4 key event
+counted once per session against a Google Ads action counting every
+conversion is a mismatch by definition, not under-reporting.
+
 The core check, once the neutral source is confirmed actually reachable:
 does what an ad platform claims match what a source with no stake in the
 platform's own attribution actually recorded? Use GA4 (`run_ga4_report`,

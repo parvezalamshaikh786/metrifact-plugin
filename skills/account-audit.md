@@ -266,7 +266,9 @@ found and suggest a look, never assert an attack from this alone.
 
 **Organic trend.** `compare_search_console_periods`, dimensions
 `['page']` or `['query']`, over the same window Step 4 uses for the ad
-side, so the two trends can be read side by side. Same materiality
+side, so the two trends can be read side by side. End both periods at
+least 3 days ago: Search Console's last 2-3 days are incomplete and read
+as a false drop (the tool warns when a period ends inside that lag). Same materiality
 discipline as everywhere else in this plugin: a domain with real organic
 volume gets a real percentage-change finding; a domain as new or thin as
 the one this was tested against (two pages have ever received any

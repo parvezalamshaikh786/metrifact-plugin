@@ -129,7 +129,10 @@ theory:
 1. **Change log.** `google_ads_get_change_logs` / `get_meta_activities` for the
    exact window. A budget, bid, status, targeting or asset change that lines up
    in time is very often the entire answer. Name the change, who made it, and
-   the timestamp, do not make the user go find it themselves.
+   the timestamp, do not make the user go find it themselves. When GA4 is
+   connected, also check `get_ga4_annotations` for the window: notes like
+   "site redesign" or "tracking changed" are often the whole answer for a
+   traffic or conversion drop (not yet live-tested; say so if used).
 2. **Tracking integrity.** `get_conversion_actions`. Was a primary action
    added, removed, or did its status change? Are there multiple primaries in
    conflicting categories (a PURCHASE action and a SUBMIT_LEAD_FORM action both
