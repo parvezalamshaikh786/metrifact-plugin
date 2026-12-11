@@ -124,6 +124,16 @@ one type of action counts.
 "blended" number that is actually just that platform's own figure.**
 Blending requires something to blend.
 
+**Meta's own incremental estimate.** `get_meta_incremental_conversions`
+shows, per campaign, Meta's standard conversion count next to its estimate
+of conversions the ads actually caused, with cost per incremental
+conversion. A big gap (retargeting and brand-heavy campaigns usually show
+the largest) means part of the reported result would likely have happened
+anyway, which is exactly what this skill exists to surface. Label it as
+Meta's model, not a lift test, and not live-tested yet. Note: the 7-day and
+28-day view windows stopped returning data on 2026-01-12, so any report or
+comparison built on them now shows nothing rather than an error.
+
 ## Check 4 - True ROAS and real CAC (needs order-level data Metrifact does not hold)
 
 Metrifact has no store or order connection, so true ROAS against confirmed
