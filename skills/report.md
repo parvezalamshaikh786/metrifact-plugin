@@ -1,6 +1,6 @@
 ---
 name: report
-description: Turn account performance into something a client or stakeholder can read - a quick weekly check-in, a full monthly narrative, or a one-page exec summary. Use when the user asks for a client report, weekly update, monthly report, or exec summary. One skill, three lengths, picked by what was asked for.
+description: Turn account performance into something a client or stakeholder can read - a quick weekly check-in, a full monthly narrative, or a one-page exec summary, as a written reply or filled into a Google Sheet. Use when the user asks for a client report, weekly update, monthly report, exec summary, or to update or schedule a report spreadsheet. One skill, three lengths, picked by what was asked for.
 ---
 
 **Requires the Metrifact MCP.** Every number in a report traces to a named
@@ -78,6 +78,16 @@ year"), use exactly that period regardless of which length was requested,
 and state the actual range covered in the output. An exec summary for a
 named quarter is still one page; it just covers a quarter instead of a
 month.
+
+## When the report goes into Google Sheets
+
+If the user wants the numbers in a spreadsheet ("update the client sheet",
+"schedule the daily report", a pivot table or chart), do Steps 1 to 3 as below,
+then load `modules/google-sheets.md` for the writing. It replaces Steps 4 and 5
+unless a written summary was asked for too. If that file is not available: write
+with `sheets_update_rows` and key columns, match the sheet's own headings, send
+`null` (never 0) for a figure no tool returned, and remove or overwrite nothing
+without the user's yes.
 
 ## Step 1 - Resolve the client, work out what this account is actually trying to do
 

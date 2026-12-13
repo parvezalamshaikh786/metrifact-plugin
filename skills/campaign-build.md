@@ -105,6 +105,22 @@ Then check, specifically:
   `optimization_goal` must be set explicitly on the ad set, not left to
   infer.
 
+**Shopping and Performance Max with a product feed.** Call
+`get_listing_groups` to see the real category, brand and custom label values
+before proposing a split, never invent them. A new Shopping campaign comes
+with its ad group, product ad and All products group; to split it, use
+`preview_set_shopping_listing_groups` (PMax:
+`preview_set_pmax_listing_groups`), which replaces the whole tree. These have
+passed Google's dry run but have not been executed by us, so read the tree
+back with `get_listing_groups` after confirming.
+
+**Meta creatives from the user's own files.** A file attached in chat cannot
+be sent to Meta. Offer: a file already in Ads Manager's media library (find it
+with `list_meta_ad_media`), or a Google Drive / Dropbox link shared as
+"Anyone with the link". Video ads and carousels can go straight into
+`preview_create_meta_launch`. Video carousel cards and launch-built video ads
+have only been previewed, so say so before the user confirms one.
+
 ## Step 6 - Create, always paused, then confirm before enabling
 
 **Google Search campaigns: use `preview_create_google_search_launch`, not

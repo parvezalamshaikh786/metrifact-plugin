@@ -10,7 +10,7 @@ a live connection to do anything.
 
 ## The actual problem this solves
 
-166 tools is too many to browse. 14 job-shaped skills is better, but still
+Over 200 tools is too many to browse. 14 job-shaped skills is better, but still
 a menu, and a menu is exactly what this whole plugin exists to remove.
 Nobody should have to know that "why did my CPA jump" is `investigate` and
 not `daily-check`. This door does that translation, silently, from
@@ -29,6 +29,7 @@ empty, this is not a routing question, say so plainly and stop.
 | "what should I fix," "find waste," "clean up this account," "what should I change" | `optimize` |
 | "why did X happen," "why did CPA/cost jump," "why did conversions stop" | `investigate` |
 | "client report," "weekly update," "monthly report," "exec summary" | `report` |
+| "update the client sheet," "fill the report sheet," "schedule the daily report," "pivot table," "chart in the sheet" | `report` (Google Sheets module) |
 | "audit this account," "new client," "taking this over," "what is this account," "is my SEO healthy," "am I indexed," "check my sitemap" | `account-audit` |
 | "where should budget go," "what to test first," "plan my spend," "new account, no history" | `growth-plan` |
 | "is my ROAS real," "true CAC," "blended MER," "do my numbers add up" | `measure-truth` |

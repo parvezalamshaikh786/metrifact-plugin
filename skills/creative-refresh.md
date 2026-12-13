@@ -77,6 +77,9 @@ Reuse `ad-copy`'s pattern-identification and generation logic for the
 replacement rather than re-deriving it; this skill's job is detecting
 whether a refresh is needed, not a second copywriting method.
 
+On Meta, check `list_meta_ad_media` for unused images and videos already in
+the account before asking the user for new ones.
+
 ## Output
 
 **If nothing is fatigued**, say that plainly, with the actual numbers

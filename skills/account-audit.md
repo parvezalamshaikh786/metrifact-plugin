@@ -59,6 +59,11 @@ Infer from what Step 1 found, do not ask which mode to run:
 
 ## Step 3 - Structure: the whole account, not just what is active
 
+**Meta: start with `list_meta_campaigns`.** It gives every campaign by status
+with counts, including ones with no spend, which the performance tools leave
+out. Performance tools now read the whole account and print the total count
+and spend; quote those totals, and do not treat the top rows as the account.
+
 **Cap this pull, confirmed 2026-09-13 as a real gap: unlike every other
 row-level pull in this plugin, this query previously had no `LIMIT` at
 all.** An old agency account can carry hundreds of campaigns across years
