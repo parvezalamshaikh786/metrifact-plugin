@@ -2,7 +2,8 @@
 
 14 job-shaped skills for performance marketing analysis on Google Ads, Meta
 Ads, GA4, and Search Console, plus `metrifact`, a router skill
-that picks the right one from plain language (15 skill files total). Full
+that picks the right one from plain language (15 skill files total). The
+`report` skill can also fill a client's Google Sheet. Full
 documentation, what each skill checks, and how it decides:
 [metrifact.com/skills](https://metrifact.com/skills).
 
