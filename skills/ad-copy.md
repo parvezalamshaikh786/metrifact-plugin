@@ -82,8 +82,8 @@ flow, never created directly.
 
 ## Illustrative example: a caveated pattern from a thin account
 
-A construction lead-gen client's live Google Ads copy across three ad
-groups (general builders, cost-focused, turnkey/villa). Numbers and
+A made-up roofing company's Google Ads copy across three ad
+groups (general roofing, cost-focused, full replacement). Numbers and
 specifics below are illustrative, not a real account's data - the
 mechanism is what matters.
 
@@ -95,15 +95,15 @@ warn against. In this illustrative pass, three claims hold in all three
 ad groups and one does not.
 
 **Present in all three ad groups**: credibility stated in specific
-numbers ("20+ Years," "300+ Projects," a real industry certification);
+numbers ("15+ Years," "500+ Roofs," a real industry certification);
 a pricing-transparency promise repeated verbatim or near-verbatim
 ("Transparent, No Hidden Costs," "No Hidden Charges, Ever"); a free,
 low-commitment call to action ("Free Site Visit," "Free Quote," "Free
 Cost Estimate").
 
-**Not universal, present in only 1 of 3 ad groups (general builders)**:
+**Not universal, present in only 1 of 3 ad groups (general roofing)**:
 hyperlocal geographic specificity naming actual local neighborhoods. The
-other two ad groups (cost-focused, turnkey/villa) stay at city level
+other two ad groups (cost-focused, full replacement) stay at city level
 only. Do not state this as an account-wide pattern; name it as specific
 to the one ad group where it actually appears.
 
@@ -118,9 +118,9 @@ reasonable starting point grounded in the business's actual positioning,
 not a proven winner, and recommends testing a genuinely different angle
 alongside it once real variant data can accumulate.
 
-A new headline following the same pattern for the turnkey ad group, built
-strictly from facts already established above: "20+ Years of
-Turnkey Builds" paired with "Free Design Consultation, This Week" as the
+A new headline following the same pattern for the full replacement ad group, built
+strictly from facts already established above: "15+ Years of
+Roof Replacements" paired with "Free Design Consultation, This Week" as the
 CTA, keeping the numbers-led credibility and free-CTA structure while
 recombining an already-verified fact into new phrasing, not a reworded
 copy of an existing headline and not a new, unverified claim. **This is

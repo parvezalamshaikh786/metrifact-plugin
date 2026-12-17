@@ -89,14 +89,14 @@ directly as competitive context.
 
 ## Illustrative example: a teardown that found a defect on the client's own site
 
-A custom-home construction client against a directly competing home
-builder in the same city, found via web search since the user hadn't
+A made-up roofing company against a directly competing roofer
+in the same city, found via web search since the user hadn't
 named one. Both pages fetched for real, ad copy pulled fresh via
 `get_ad_creatives`. Numbers below are rounded and the businesses are not
 real - the mechanism is what matters.
 
 **Positioning gaps ran in both directions, as expected.** The competitor
-shows several per-sq-ft package prices immediately on page load with no
+shows several package prices immediately on page load with no
 interaction; the client's own pricing exists but sits behind a
 multi-field calculator - a friction difference, not a transparency
 difference, and worth naming precisely that way rather than as "the
@@ -109,9 +109,9 @@ competitor's single address and generic city-level framing.
 **The message-match check, run against the client's own live page, found
 the most consequential result of the whole comparison, and it had
 nothing to do with the competitor.** The client's ad copy leads with
-"20+ Years, 300+ Projects." Its own homepage's credibility stat counters
-rendered as "0+ YEARS OF EXPERIENCE," "0+ PROJECTS COMPLETED," "0+ SQ.
-FT. COMPLETED," "0+ CITIES COVERED" on this fetch - a JavaScript
+"15+ Years, 500+ Roofs." Its own homepage's credibility stat counters
+rendered as "0+ YEARS OF EXPERIENCE," "0+ ROOFS COMPLETED,"
+"0+ CITIES COVERED" on this fetch - a JavaScript
 count-up animation that never fired for a fetch-based reader, which is a
 reasonable proxy for how any automated reader (including whatever
 crawls a page for ad-quality review) would see it too. The ad's own

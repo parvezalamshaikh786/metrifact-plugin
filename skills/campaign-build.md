@@ -114,6 +114,15 @@ with its ad group, product ad and All products group; to split it, use
 passed Google's dry run but have not been executed by us, so read the tree
 back with `get_listing_groups` after confirming.
 
+A feed-only Performance Max campaign is possible: pass `merchant_id` to
+`preview_create_campaign`, then call `preview_create_asset_group` without
+headlines, descriptions or images. Do not ask the user for creative assets
+when they asked for feed-only. Ask whether it should advertise all products
+or only some, and pass `listing_groups` for the second. Feed-only has passed
+Google's dry run but has not been executed by us, so say so before the user
+confirms. PMax gives no per-product performance (see the e-commerce module);
+if that matters to them, offer Standard Shopping instead.
+
 **Meta creatives from the user's own files.** A file attached in chat cannot
 be sent to Meta. Offer: a file already in Ads Manager's media library (find it
 with `list_meta_ad_media`), or a Google Drive / Dropbox link shared as

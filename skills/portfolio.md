@@ -138,7 +138,7 @@ automatically.
 Four illustrative, distinct businesses checked this session, genuinely
 different states, ranked as this skill would actually order them:
 
-**1. [E-commerce, custom rugs]**, needs attention first, and for the most
+**1. [E-commerce, custom blinds]**, needs attention first, and for the most
 serious reason. Conversion tracking is `broken`: 47 total conversion
 actions, most dead from an old analytics migration, nine still enabled and
 marked primary at once across both purchase and lead categories. Layered
@@ -148,7 +148,7 @@ historical spend spike. Ranked first specifically because the tracking
 problem means even the "zero conversions" figure driving everything else
 cannot be trusted yet, an audit and a tracking fix are both overdue.
 
-**2. [Home services, flooring]**, needs attention for a different, equally
+**2. [Home services, landscaping]**, needs attention for a different, equally
 real reason: a genuine attribution gap, not a performance problem.
 Meta reports real spend and real leads on its lead campaign; GA4, checked
 for the identical campaign and window, shows almost none of that traffic
@@ -157,13 +157,13 @@ the other. Ranked second because, like the first client, this is a
 measurement problem that has to be fixed before any efficiency
 conversation about this account means anything.
 
-**3. [Construction, lead-gen]**, worth a look but not urgent. Tracking is
+**3. [Roofing, lead-gen]**, worth a look but not urgent. Tracking is
 `suspect`, not `broken`, five conversion actions all marked primary with
 two that look like duplicates of the same event, real leads are still
 being recorded and cost-per-lead is calculable, just possibly understated.
 Ranked third: a real fix worth scheduling, not a fire.
 
-**4. [Local services, equipment hire]**, fine today. Continuous daily
+**4. [Local services, party rental]**, fine today. Continuous daily
 spend, real conversions arriving every day, no tracking anomaly found.
 Not silent, though: flagged once, briefly, as a candidate worth a
 `growth-plan` look given it is converting steadily and might have real
@@ -171,7 +171,7 @@ room to scale, exactly the coverage-gap case Step 3 exists to surface
 even on a healthy account.
 
 **What this would get wrong handled carelessly**: ranking by spend size
-(the e-commerce and construction accounts are the smallest of the four by
+(the e-commerce and roofing accounts are the smallest of the four by
 dollars) or by how bad the raw numbers look (client 4's numbers look
 fine and would be invisible in a naive list), instead of by what actually
 needs a human's limited time first. The two broken-tracking clients

@@ -198,7 +198,7 @@ better than inventing a plausible-sounding cause.
 
 ## Illustrative example 1: zero conversions despite real clicks, goal tracking is broken, not the campaign
 
-An e-commerce rugs account (rounded, illustrative numbers): 30 days,
+An e-commerce blinds account (rounded, illustrative numbers): 30 days,
 around 4,400 impressions, 460 clicks, roughly $370 spend, CTR 10-100% on
 individual terms, **zero conversions across the entire period.**
 
@@ -228,7 +228,7 @@ fire. There is no way to tell from Ads reporting alone.
 
 **What this investigation would NOT do:** recommend pausing the campaign,
 rewriting the ads, or negativing the search terms, which, note, are highly
-relevant ("custom rugs", "custom size rugs"), exactly the query a rug business
+relevant ("custom blinds", "made to measure blinds"), exactly the query a blinds business
 wants. The search terms are not the problem. The click-through rates are not
 the problem. The honest output is: fix the conversion action set to one clear
 primary per real goal before this account's "0 conversions" means anything,

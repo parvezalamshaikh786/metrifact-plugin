@@ -1,6 +1,6 @@
 ---
 name: measure-truth
-description: Check whether platform-reported numbers are real - reconcile ad-platform-claimed results against a neutral source (GA4), and compute blended efficiency across every connected platform. Use when the user asks "is my ROAS real", "what's my true CAC", "do my numbers add up", or wants a cross-channel efficiency number instead of one platform's own report.
+description: Check whether platform-reported numbers are real - reconcile what Google Ads and Meta claim against the store's actual Shopify or WooCommerce orders (or GA4 when no store is connected), and compute true ROAS and blended efficiency. Use when the user asks "is my ROAS real", "how many orders did the ads actually bring", "what's my true CAC", "do my numbers add up", or wants a cross-channel efficiency number instead of one platform's own report.
 ---
 
 **Requires the Metrifact MCP.** Every number traces to a named tool, and this
@@ -8,17 +8,34 @@ skill exists specifically because a single platform's own reporting is not
 always trustworthy on its own; it checks that, rather than assuming it.
 
 **This is the cluster no Ads-only competitor can build**, since it depends
-on Metrifact holding GA4 alongside the ad platforms in one tenant. Real
-customer acquisition cost by new-vs-returning cohort and the cart/checkout
-funnel need order-level store data, which Metrifact does not connect to. Say so
-plainly if asked and run what is still possible rather than refusing the
-whole skill.
+on Metrifact holding the ad platforms, GA4 and the store's own orders
+(Shopify or WooCommerce) in one tenant.
 
 ## Step 1 - Resolve, infer before asking
 
 Same discipline as every other door. Confirm which platforms are
-connected, and what the goal is (sales reconciles against GA4 purchase
-revenue, leads/calls/bookings use a neutral GA4 conversion event instead).
+connected, and what the goal is (sales reconciles against store orders,
+leads/calls/bookings use a neutral GA4 conversion event instead).
+
+**For a sales goal, find the store before pulling anything else.** Call
+`list_shopify_stores` and `list_wordpress_sites` (a WordPress site has
+orders only if it says WooCommerce). Match the store to the ad accounts by
+domain or business name. An agency tenant holds many clients, and one
+client's orders against another client's spend produces a clean-looking,
+completely false ROAS; if the match is not obvious, ask.
+
+Then pick the reference for sales, in this order, and name it in the output:
+
+1. **The store's own orders**, when this business's store is connected.
+2. **GA4 revenue**, when it is not. Label it GA4-based.
+3. **A figure the user supplies.** Label it user-supplied.
+
+GA4 is still needed with a store connected (sessions, tracking health,
+Check 5). It is just no longer the source for how much was sold.
+
+If the Shopify or WooCommerce tools are not in the tool list at all, say the
+connector may need refreshing or the store connecting under Data Sources,
+and run on GA4 meanwhile.
 
 ## Check 1 - Reconciliation against a neutral source (works for any goal)
 
@@ -98,12 +115,22 @@ on an account where the two readings diverge further. Worth running both
 when Check 1 finds under-counting, not just the exact match, though this
 has not yet been tested on an account where the two would disagree.
 
-## Check 2 - Cross-platform double-counting (two ad platforms connected)
+**With a store connected, read GA4 against the orders before blaming the
+ads.** Confirmed live: a WooCommerce store was taking orders every day while
+GA4 recorded `totalRevenue` of 0 and almost no `ecommercePurchases`, with a
+`purchase` key event configured. Orders in the store and no purchases in GA4
+is a broken GA4 purchase event. Report it as that. It says nothing about
+whether the campaigns sell, and every GA4-based revenue or ROAS figure for
+the period is unusable.
+
+## Check 2 - Cross-platform double-counting
 
 If Google Ads and Meta are both connected, compare the sum of what each
-claims against the same neutral total. A sum exceeding the neutral total is
-evidence of double-attribution between the two platforms' own windows, not
-a performance problem. State this as a measurement issue and point at
+claims against the same neutral total: with a store connected, the number
+of purchases each claims against the number of orders the store took. A sum
+exceeding the neutral total is evidence of double-attribution between the
+two platforms' own windows, not a performance problem. Only purchase
+conversions belong in this sum (see Check 4, step 2). State this as a measurement issue and point at
 `optimize`/`daily-check` for the platform-specific performance question
 instead, this check only diagnoses whether the numbers are real.
 
@@ -112,20 +139,17 @@ instead, this check only diagnoses whether the numbers are real.
 Sales goal, a strict fallback chain, do not skip a step or blur it with the
 next one:
 
-1. **GA4 is the neutral source.** MER = GA4 `totalRevenue` for the period /
-   total ad spend across every connected platform (Google Ads spend + Meta
-   spend combined, not either alone). Say plainly that this is the GA4-based
-   figure: GA4 revenue depends on e-commerce tracking being configured
-   correctly and is one step further from the actual transaction than the
-   store's own order records. If the user can supply their store's net revenue
-   (gross sales minus discounts and refunds), use that as the numerator and
-   label it as user-supplied.
-2. **If GA4 has no usable revenue figure and the user supplies none, MER does
-   not exist for this account.** Say that directly rather than presenting a
-   number built on a revenue source that is not really there. Point to
-   `blended-cost-per-lead`'s logic below instead, since a business with no
-   revenue tracking anywhere is a lead-gen framing question, not a sales
-   one, regardless of what the profile's goal type says.
+1. **Store connected:** MER = the store's net revenue after refunds
+   (`get_shopify_sales` or `get_woocommerce_sales`) / total ad spend across
+   every connected platform (Google Ads spend + Meta spend combined, not
+   either alone). Run the large-order check in Check 4, step 4, first.
+2. **No store, GA4 has real revenue:** MER = GA4 `totalRevenue` / the same
+   total spend, labelled GA4-based. If the user can supply their store's net
+   revenue, use that instead and label it user-supplied.
+3. **Neither, and the user supplies none: MER does not exist for this
+   account.** Say that directly rather than presenting a number built on a
+   revenue source that is not really there. Report blended cost per result
+   instead (the leads/calls/bookings calculation below).
 
 Leads/calls/bookings: total spend divided by total results, using one
 consistent definition of "a result" confirmed with the user if more than
@@ -145,14 +169,94 @@ Meta's model, not a lift test, and not live-tested yet. Note: the 7-day and
 28-day view windows stopped returning data on 2026-01-12, so any report or
 comparison built on them now shows nothing rather than an error.
 
-## Check 4 - True ROAS and real CAC (needs order-level data Metrifact does not hold)
+## Check 4 - True ROAS and cost per order, from the store's own orders
 
-Metrifact has no store or order connection, so true ROAS against confirmed
-orders and cost-per-*new*-customer cannot be computed from connected data.
-State that plainly, never approximate it, and offer the closest honest
-substitute: GA4-based ROAS (`totalRevenue` against spend), labeled as
-GA4-based. If the user pastes net revenue and new-customer counts from their
-own store admin, compute CAC from those and label them user-supplied.
+Runs when Step 1 found this business's Shopify or WooCommerce store. Work
+through the steps in order; each one exists because skipping it produces a
+confident wrong number.
+
+**1. Pull the same dates from both sides.** Ad spend and clicks for explicit
+start and end dates (`run_gaql` with `segments.date BETWEEN`, and the Meta
+equivalent), and `get_shopify_sales` or `get_woocommerce_sales` with
+`breakdown: "source"` for those dates. End on the last complete day. Use at
+least 28 days where volume is low.
+
+- **Currency**: the store's and each ad account's must match. If they do
+  not, say so and do not divide one by the other.
+- **Time zone**: store days follow the store's setting, ad days follow the
+  ad account's. The WooCommerce result prints its zone, and a site left on
+  UTC is common (confirmed live: a store on UTC against an ad account on local time).
+  Over a month this moves a few edge orders; say so. Over a day or two it
+  makes the comparison meaningless.
+- **History**: Shopify returns the last 60 days of orders by default. Do not
+  read an empty older period as no sales.
+
+**2. Find out what the platform is counting as a conversion.** Before
+quoting any platform ROAS or comparing any conversion count to orders, split
+the platform's conversions by action and category (Google Ads:
+`segments.conversion_action_category`; Meta: the purchase action type).
+Confirmed live: a store's Google Ads account showed dozens of conversions
+with a conversion value, and not one was a purchase. All were click-to-call
+and form fills, most valued at 1 as a placeholder. Its "conversion value /
+cost" was close to zero and meant nothing.
+
+- Only `PURCHASE` conversions are compared to store orders.
+- If there are none, that is a headline finding: the platform is not being
+  told about sales, so it cannot report ROAS and is bidding toward
+  something else. Do not print a platform ROAS.
+- Calls and form leads are still real results. Report them beside the
+  orders, separately.
+
+**3. Read the source rows and assign them by hand.** Paid Google is a
+Google source with a paid medium (`google / cpc`). Paid Meta is a Facebook,
+Instagram, fb, ig or Meta source with a paid medium; `facebook.com /
+referral` is not paid. Keep `direct`, organic, referral and unknown rows in
+their own lines and never share them out to the ad platforms. On Shopify,
+`(no visit data: shopify_draft_order)` rows are orders the merchant typed in
+themselves (phone, wholesale); report them but keep them out of any
+web-attribution percentage.
+
+**4. Look at the largest orders before dividing anything.** Call
+`list_shopify_orders` or `list_woocommerce_orders` for the same dates. If one
+order, or two or three together, is a large share of revenue, show revenue
+and ROAS both with and without them, name the order numbers, and ask whether
+they are real. Confirmed live: a single order was most of a month's
+WooCommerce revenue, and MER was more than ten times higher with it than
+without it. Shopify test orders are excluded by default; leave them excluded
+on a real store.
+
+**5. Calculate, and label each number for what it is.**
+
+- **Tracked ROAS, per platform** = net revenue of orders the store assigned
+  to that platform's paid source / that platform's spend. This is a floor:
+  the store records the last visit it could see, so a customer who clicked
+  an ad and came back direct, or ordered on another device, is not in it.
+- **Cost per tracked order** = that platform's spend / those orders.
+- **MER** = from Check 3. This is the ceiling on what advertising as a whole
+  could be credited with, since it counts every sale including the ones ads
+  had no part in.
+- Present tracked ROAS and MER together. The honest answer is usually a
+  range between them, and either one alone misleads.
+- Store revenue includes tax and shipping. Say so, and if the user gives a
+  margin, compare against break-even ROAS (1 / margin) rather than against 1.
+
+**6. Go to campaign level only if the data is there.** Compare
+`breakdown: "campaign"` values to the real campaign names first. Auto-tagged
+Google traffic often reaches the store as one value for every campaign
+(confirmed live: every paid Google order carried the same generic value,
+across several campaigns). If the values do not identify campaigns, stop at channel level,
+say why, and give the fix: a `utm_campaign` in the tracking template.
+Never split a channel's orders between campaigns by click or spend share.
+
+**7. Real CAC (cost per new customer)** needs new-versus-returning.
+`get_shopify_sales` reports it; use it only when the unknown count is small
+and say how many were unknown. WooCommerce does not report it at all. In
+both cases never treat cost per order as CAC.
+
+**Without a connected store**, true ROAS against confirmed orders cannot be
+computed. Say so, offer GA4-based ROAS labelled as GA4-based (only if GA4
+has real purchase data), and mention that connecting Shopify or WooCommerce
+under Data Sources makes this check available.
 
 ## Check 5 - Conversion path (GA4 required, any goal)
 
@@ -171,6 +275,38 @@ unreliable until the tracking issue is fixed. State the specific evidence
 (the real counts compared, not just a verdict) and what fixing it requires,
 which is usually a tagging/pixel job outside this plugin's reach, not
 something a preview/execute tool can repair.
+
+---
+
+## Illustrative example: true ROAS on a store whose tracking disagrees with itself
+
+A bike shop on WooCommerce (made-up business and figures), 30 days. What each
+source says on its own:
+
+- Google Ads: $3,100 spent, 72 conversions, conversion value 72.
+- GA4: 4,100 paid sessions, $0 revenue.
+- WooCommerce: 140 orders, $61,000, of which one order is $38,000. Nineteen
+  orders, $4,030, came from `google / cpc`.
+
+What the skill reports:
+
+> Google Ads brought at least 19 orders worth $4,030 on $3,100 of spend: a
+> tracked ROAS of 1.3, or about $163 per order. Across the whole store,
+> revenue was 7.4x ad spend once one $38,000 order is set aside (20x with it;
+> please confirm that order is real). The truth for the ads is between the
+> tracked figure and the whole-store one.
+>
+> It also brought calls and form enquiries, which are not in either figure.
+>
+> Two things to fix before optimising on this. Google Ads has no purchase
+> conversion firing, only calls and forms valued at $1, so it is bidding for
+> calls and cannot see a sale. And GA4's purchase event is not recording, so
+> GA4 shows no revenue at all. I can't split the 19 orders by campaign, because
+> every paid order reaches the store with the same campaign tag.
+
+**What this would get wrong handled carelessly**: quoting Google's own
+conversion value as a 0.02 ROAS, reading GA4 as "the ads made nothing", or
+quoting 20x because it is store data and therefore must be right.
 
 ---
 

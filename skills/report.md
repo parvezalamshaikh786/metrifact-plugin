@@ -35,8 +35,8 @@ together hides which one is doing the work.
 **GA4 alongside an ad platform** enriches with site-side behavior: engaged
 sessions for traffic goals, channel-split sessions for context. It can also
 surface a real gap the ad-platform connection alone would miss: live-tested
-against a real lead-gen business, GA4 showed 190 sessions and 13 conversions
-from the `Paid Search` channel over 30 days despite **no Google Ads account
+against a real lead-gen business, GA4 showed sessions and conversions
+arriving from the `Paid Search` channel despite **no Google Ads account
 being connected for that business in Metrifact at all**. The honest report
 line is not silence, it is: "Google Analytics shows real paid search traffic
 this business is not tracking through Metrifact; connecting that Google Ads

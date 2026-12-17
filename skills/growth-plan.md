@@ -277,7 +277,7 @@ likely to read directly.
 
 ## Illustrative example: a first-campaign plan built with zero Google Ads history
 
-A home-services business (flooring) has no Google Ads account connected
+A home-services business (landscaping) has no Google Ads account connected
 anywhere in Metrifact for this business, though GA4 is connected and Meta
 is running. GSC is not connected for this domain. Numbers below are
 rounded and illustrative.
@@ -293,13 +293,13 @@ traffic (around 350 sessions) but converts at roughly 2%. `/contact-us/`
 carries far less traffic (around 100 sessions) but converts at roughly
 10%, by a wide margin the strongest evidence of what actually gets
 someone to act. Traffic also splits across distinct service lines
-already receiving organic interest: timber flooring (the largest share),
-hybrid flooring, engineered timber, carpets, and bamboo flooring, each a
+already receiving organic interest: patios (the largest share),
+decking, fencing, artificial grass, and garden lighting, each a
 smaller slice in that order.
 
 The resulting plan: structure the first Google Ads build around the
-service lines already showing organic demand (timber, hybrid, engineered,
-carpet, bamboo as distinct ad groups, not one generic "flooring" group),
+service lines already showing organic demand (patios, decking, fencing,
+grass, lighting as distinct ad groups, not one generic "landscaping" group),
 and point every ad at a page built like `/contact-us/`, not the homepage,
 since that is the only page on this site with real, proven evidence of
 converting a visitor into an action. Note explicitly that GSC is not
@@ -307,7 +307,7 @@ connected for this domain, and connecting it would add real query-level
 search-volume evidence this plan currently lacks.
 
 **What this would get wrong done carelessly**: recommending a generic
-"flooring services" campaign structure without checking which specific
+"landscaping services" campaign structure without checking which specific
 service lines already have real traffic, or sending all new ad traffic to
 the homepage because it is the highest-traffic page, when the site's own
 data shows a different page converts nearly 5x better.
@@ -338,18 +338,18 @@ The cross-pollination question can still be answered honestly, from
 signals that do not depend on the broken conversion count. Google's own
 search-term data (real, and independent of the conversion-tracking
 problem) shows strong, repeated commercial interest specifically in
-"custom size" as a category, phrase-level demand Meta's four campaigns,
-generically named around "Lead Gen" and B2B interior-designer targeting,
+"made to measure" as a category, phrase-level demand Meta's four campaigns,
+generically named around "Lead Gen" and B2B architect targeting,
 do not currently address in their creative or targeting at all. Meta's
 side shows something Google's structure lacks: real, active audience
-segmentation by customer type and geography (a UK B2B interior-designer
-campaign, a distinct US consumer lead-gen campaign), while Google's
+segmentation by customer type and geography (a B2B architect
+campaign, a distinct consumer lead-gen campaign), while Google's
 account, per `account-audit`'s structure findings, still carries mostly
 abandoned, years-old geographic campaigns with no comparable current
-segmentation. The honest suggestions: test "custom size" explicitly in
+segmentation. The honest suggestions: test "made to measure" explicitly in
 Meta's ad copy and interest targeting, since Google's own data proves
 that phrase converts attention; and consider a parallel Google campaign
-structure targeting the B2B interior-designer segment specifically,
+structure targeting the B2B architect segment specifically,
 using Meta's existing segmentation as the template, once Google's
 tracking is fixed enough to judge whether it works.
 
